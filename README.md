@@ -151,9 +151,9 @@ All labs are performed on a Linux environment using **VirtualBox + Ubuntu/Kali**
 | O1 | Boot Process | ✅ Completed  |
 | O2 | Package Building (.deb) | ✅ Completed |
 | O3 | Live-build / ISO | ✅ Completed |
-| O4 | Kernel Basics | 🆕 Upcoming |
-| O5 | Custom Repo | 🆕 Upcoming |
-| O6 | Calamares Installer | 🆕 Upcoming |
+| O4 | Kernel Basics | ✅ Completed |
+| O5 | Custom Repo | ✅ Completed |
+| O6 | Calamares Installer | ✅ Completed |
 | O7 | Branding-Release | 🆕 Upcoming |
 | 08 | DistorWatch-Submission | 🆕 Upcoming |
 ---
