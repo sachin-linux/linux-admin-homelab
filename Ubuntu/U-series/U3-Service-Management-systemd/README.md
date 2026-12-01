@@ -45,7 +45,7 @@ journalctl -u nginx
 
 ## Creating Custom Service
 
-###Service giles are located in:
+### Service Files are located in:
 ```
 /etc/systemd/system/
 ```
