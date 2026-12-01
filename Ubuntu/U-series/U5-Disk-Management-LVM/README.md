@@ -71,17 +71,17 @@ Edit `/etc/fstab` to mount automatically at boot:
 
 ## LVM Architecture
 
-###Physical Volume (PV)
+### Physical Volume (PV)
 ```bash
 pvcreate /dev/sdb1
 ```
 
-###Volume Group (VG)
+### Volume Group (VG)
 ```bash
 vgcreate vgdata /dev/sdb1
 ```
 
-###Logical Volume (LV)
+### Logical Volume (LV)
 ```bash
 lvcreate -L 5G -n lvdata vgdata
 ```
