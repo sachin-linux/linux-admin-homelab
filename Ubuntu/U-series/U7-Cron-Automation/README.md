@@ -143,7 +143,7 @@ pyhton script.py
 
 # Correct 
 /usr/bin/pyhton3 /home/user/script.py
-
+```
 
 ---
 
@@ -228,7 +228,7 @@ find /tmp -name "*.log" -type f -mtime +7 -delete
 ```bash
 chmod +x cleanup.sh
 # Add cron job 0 3 * * * * /home/user/cleanup.sh
-
+```
 
 ---
 
@@ -239,7 +239,7 @@ systemctl status cron
 grep CRON /var/log/syslog
 tail -f /var/log/syslog
 bash script.sh
-
+```
 
 ---
 
