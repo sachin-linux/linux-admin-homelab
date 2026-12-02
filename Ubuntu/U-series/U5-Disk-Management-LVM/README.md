@@ -46,7 +46,7 @@ sudo fdisk -l		# Show detailed disk information
 
 ## Filesystem Creation
 ```bash
-Sudo mkfs.ext4 /dev/sdb1
+sudo mkfs.ext4 /dev/sdb1
 ```
 
 ---
