@@ -113,11 +113,11 @@ ls ~/backup-lab
 ---
 
 ## Lab 3 - Archive Backup with tar
-```
+```bash
 tar -czvf backup.tar.gz ~/backup-lab
 tar -tvf backup.tar.gz
 tar -xzvf backup.tar.gz
-
+```
 
 ---
 
