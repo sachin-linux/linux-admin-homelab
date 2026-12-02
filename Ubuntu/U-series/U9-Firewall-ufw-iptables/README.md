@@ -111,13 +111,13 @@ systemctl status apache2 	# Check Web service
 ss -tuln			# Check listening ports
 sudo ufw status			# Check firewall 
 sudo ufw allow 80		# Fix: open HTTP port
-
+```
 
 ### Port Blocked by Firewall
 ```bash
 sudo ufw status numbered 		# Check rules
 sudo ufw delete <rule_number>		# Delete blocking rule
-
+```
 
 ---
 
