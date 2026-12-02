@@ -179,7 +179,7 @@ systemctl status ssh
 ---
 
 
-##Skills gained 
+## Skills gained 
 
 - Writing Bash scripts
 - Automating linux tasks
