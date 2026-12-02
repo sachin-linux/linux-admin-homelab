@@ -87,7 +87,7 @@ nano variable.sh
 #!/bin/bash
 name="Sachin"
 echo "Welcome $name"
-
+```
 
 ---
 
