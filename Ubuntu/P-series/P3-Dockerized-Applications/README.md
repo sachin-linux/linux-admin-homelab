@@ -40,34 +40,34 @@ docker rm -f / docker rmi 		# remove container / image
 ## Scenarios Practised 
 
 **Scenario 1 - Data lost when a container is removed**
-- Problem: data written inside a container disappears after redeploying
-- Investigate: wrote a file in a container, tested `stop`+`start`, then `rm -f` and a fresh container
-- Fix: understand the writable layer: `stop` keeps it, `rm` deletes it
-- Key Lesson: containers are disposable; anything worth keeping lives outside the container layer
+- **Problem:** data written inside a container disappears after redeploying
+- **Investigate:** wrote a file in a container, tested `stop`+`start`, then `rm -f` and a fresh container
+- **Fix:** understand the writable layer: `stop` keeps it, `rm` deletes it
+- **Key Lesson:** containers are disposable; anything worth keeping lives outside the container layer
 
 **Scenario 2 - Persisting data with a named volume**
-- Problem: data must survive container deletion
-- Investigate: wrote `/data/hello.txt` into a mounted volume, deleted the container, mounted the volume in a new one
-- Fix: `docker run -v mydata:/data`; confirmed the file on the host at `/var/lib/docker/volumes/mydata/_data`
-- Key Lesson: only the mounted path is protected; the container is a windows onto a host folder. A volume can't be removed while any container (even stopped) reference it
+- **Problem:** data must survive container deletion
+- **Investigate:** wrote `/data/hello.txt` into a mounted volume, deleted the container, mounted the volume in a new one
+- **Fix:** `docker run -v mydata:/data`; confirmed the file on the host at `/var/lib/docker/volumes/mydata/_data`
+- **Key Lesson:** only the mounted path is protected; the container is a windows onto a host folder. A volume can't be removed while any container (even stopped) reference it
 
 **Scenario 3 - Live-editing files with a bind mount**
-- Problem: rebulding an image for every HTML change is slow
-- Investigate: served `~/bindtest` through nginx, edited the file on the host, curiede twice
-- Fix: `-v ~/bindtest:/usr/share/nginx/html:ro`; the change appeared with noi restart
-- Key Lesson: `:ro` limits the container, not the host user. The write attempt from inside failed with "Read-only file system"
+- **Problem:** rebulding an image for every HTML change is slow
+- **Investigate:** served `~/bindtest` through nginx, edited the file on the host, curiede twice
+- **Fix:** `-v ~/bindtest:/usr/share/nginx/html:ro`; the change appeared with noi restart
+- **Key Lesson:** `:ro` limits the container, not the host user. The write attempt from inside failed with "Read-only file system"
 
 **Scenario 4 - Oversized images (multi-stage build)**
-- Problem: a Go app shipped with its whole compiler toolchain
-- Investigate: built the same app single-stage and multi-stage, comapred sizes
-- Fix: `FROM golang:apline AS build` then `FROM alpine` with `COPY --from=build /app/app /app`, plus `CGO_ENABLED=0` for a static binary
-- Key Lesson: 348MB became 17.1MB. Build tools never reach production, so faster pulls and smaller attack surface
+- **Problem:** a Go app shipped with its whole compiler toolchain
+- **Investigate:** built the same app single-stage and multi-stage, comapred sizes
+- **Fix:** `FROM golang:apline AS build` then `FROM alpine` with `COPY --from=build /app/app /app`, plus `CGO_ENABLED=0` for a static binary
+- **Key Lesson:** 348MB became 17.1MB. Build tools never reach production, so faster pulls and smaller attack surface
 
 **Scenario 5 - Dockerizing a script and debugging a crash**
-- Problem: hand a Python script to anyone with no python install 
-- Investigate: wrote a 4-line Dockerfile, built, ran; `docker ps` showed nothing but `docker ps -a` showed `Exited (0)`
-- Fix: Understood a container lives as long as its main process; passed config with `-e`; a second version crashed with `Exited (1)` and `KeyError: 'DB_HOST'`, fixed with `-e DB_HOST=...` without touching the image
-- Key Lesson: read tracebacks bottom-up; `os.environ["X"]` fails loudly when missing while `.get("X", default)` hides it; layer caching made rebuilds 6s instead of 25s
+- **Problem:** hand a Python script to anyone with no python install 
+- **Investigate:** wrote a 4-line Dockerfile, built, ran; `docker ps` showed nothing but `docker ps -a` showed `Exited (0)`
+- **Fix:** Understood a container lives as long as its main process; passed config with `-e`; a second version crashed with `Exited (1)` and `KeyError: 'DB_HOST'`, fixed with `-e DB_HOST=...` without touching the image
+- **Key Lesson:** read tracebacks bottom-up; `os.environ["X"]` fails loudly when missing while `.get("X", default)` hides it; layer caching made rebuilds 6s instead of 25s
 
 ## Verification Chain
 1. `docker --version` and `docker run --rm alpine echo ok`: engine and registery work
